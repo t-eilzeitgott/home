@@ -398,6 +398,7 @@ export function renderImprint(ctx) {
     alternates: false
   };
   const privacy = im.privacy.map((p) => `<p>${esc(p)}</p>`).join('\n');
+  const address = [site.imprint.name, site.imprint.street, site.imprint.city].filter(Boolean).map(esc).join('<br>');
   return `${head(ctx, page)}
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
@@ -408,7 +409,7 @@ ${header(ctx, true)}
 <h1 class="page__title">${esc(im.title)}</h1>
 <div class="page__body">
 <p class="muted">${esc(im.law)}</p>
-<address>${esc(site.imprint.name)}<br>${esc(site.imprint.street)}<br>${esc(site.imprint.city)}</address>
+<address>${address}</address>
 <p>${esc(im.contactLabel)}: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
 <p class="muted">${esc(im.responsible)}: ${esc(site.imprint.name)}</p>
 <h2 id="datenschutz">${esc(im.privacyTitle)}</h2>
