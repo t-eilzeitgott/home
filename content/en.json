@@ -32,6 +32,11 @@
         "description": "The key news, every stage with profile and classifications, a prediction league with friends and mini games in between – all in one app.",
         "platforms": "iOS, Android and desktop"
       },
+      "slicer": {
+        "tagline": "Rip the bands, hold the combo",
+        "description": "The ball bounces on its own, you tap at the right moment – and it rips through the bands. Every third perfect in a row doubles the cut. Three hearts, a daily rip for everyone and a leaderboard that can't be gamed.",
+        "platforms": "iOS, Android and desktop"
+      },
       "fitcheck": {
         "tagline": "Your wardrobe as a sticker album",
         "description": "Snap your clothes – Fitcheck cuts them out and sorts them by type, colour and style. See a look you like in a screenshot or on Pinterest, and the app rebuilds it from your own wardrobe.",
@@ -51,7 +56,10 @@
     "languages": {
       "de": "German",
       "en": "English",
-      "nl": "Dutch"
+      "nl": "Dutch",
+      "fr": "French",
+      "pt-BR": "Brazilian Portuguese",
+      "hi": "Hindi"
     },
     "show": "Show {name}",
     "previous": "Previous app",
