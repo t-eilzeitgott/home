@@ -32,6 +32,11 @@
         "description": "Die wichtigsten News, jede Etappe mit Profil und Wertungen, eine Tipprunde mit Freunden und Minispiele für zwischendurch – alles in einer App.",
         "platforms": "iOS, Android und Desktop"
       },
+      "slicer": {
+        "tagline": "Bänder reißen, Combos halten",
+        "description": "Der Ball springt von selbst, du tippst im richtigen Moment – und er reißt sich durch die Bänder. Jeder dritte perfekte Treffer in Folge verdoppelt den Schnitt. Drei Herzen, ein tägliches Rip für alle und eine Bestenliste, die sich nicht austricksen lässt.",
+        "platforms": "iOS, Android und Desktop"
+      },
       "fitcheck": {
         "tagline": "Der Kleiderschrank als Stickeralbum",
         "description": "Teile fotografieren – Fitcheck stellt sie frei und sortiert sie nach Art, Farbe und Stil. Gefällt dir ein Look aus Screenshot oder Pinterest, baut die App ihn aus deinem eigenen Schrank nach.",
@@ -51,7 +56,10 @@
     "languages": {
       "de": "Deutsch",
       "en": "Englisch",
-      "nl": "Niederländisch"
+      "nl": "Niederländisch",
+      "fr": "Französisch",
+      "pt-BR": "Portugiesisch (Brasilien)",
+      "hi": "Hindi"
     },
     "show": "{name} zeigen",
     "previous": "Vorherige App",

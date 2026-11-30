@@ -104,6 +104,23 @@
       "since": "2026"
     },
     {
+      "id": "slicer",
+      "name": "slicer",
+      "host": "slicer.talfahrt.dev",
+      "url": "https://slicer.talfahrt.dev/",
+      "icon": "projects/slicer.webp",
+      "category": "GameApplication",
+      "os": "iOS, Android, Web",
+      "languages": [
+        "en",
+        "de",
+        "fr",
+        "pt-BR",
+        "hi"
+      ],
+      "since": "2026"
+    },
+    {
       "id": "fitcheck",
       "name": "Fitcheck",
       "host": "fitcheck.talfahrt.dev",
