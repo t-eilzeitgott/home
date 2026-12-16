@@ -104,6 +104,36 @@
       "since": "2026"
     },
     {
+      "id": "slicer",
+      "name": "slicer",
+      "host": "slicer.talfahrt.dev",
+      "url": "https://slicer.talfahrt.dev/",
+      "icon": "projects/slicer.webp",
+      "category": "GameApplication",
+      "os": "iOS, Android, Web",
+      "languages": [
+        "en",
+        "de",
+        "es",
+        "fr",
+        "it",
+        "pt-BR",
+        "pl",
+        "tr",
+        "ru",
+        "ar",
+        "ur",
+        "hi",
+        "bn",
+        "id",
+        "vi",
+        "ja",
+        "ko",
+        "zh-Hans"
+      ],
+      "since": "2026"
+    },
+    {
       "id": "fitcheck",
       "name": "Fitcheck",
       "host": "fitcheck.talfahrt.dev",
@@ -111,20 +141,6 @@
       "icon": "projects/fitcheck.webp",
       "category": "LifestyleApplication",
       "os": "iOS, Web",
-      "languages": [
-        "de",
-        "en"
-      ],
-      "since": "2026"
-    },
-    {
-      "id": "neontd",
-      "name": "Neon TD",
-      "host": "td.talfahrt.dev",
-      "url": "https://td.talfahrt.dev/",
-      "icon": "projects/neontd.webp",
-      "category": "GameApplication",
-      "os": "iOS, Android, Web, Windows, macOS, Linux",
       "languages": [
         "de",
         "en"

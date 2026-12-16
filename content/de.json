@@ -32,14 +32,14 @@
         "description": "Die wichtigsten News, jede Etappe mit Profil und Wertungen, eine Tipprunde mit Freunden und Minispiele für zwischendurch – alles in einer App.",
         "platforms": "iOS, Android und Desktop"
       },
+      "slicer": {
+        "tagline": "Bänder reißen, tiefer graben",
+        "description": "Ein Tipp im richtigen Moment, und die Kugel reißt durch die Bänder – jeder dritte perfekte Treffer verdoppelt den Schnitt. Combo halten, dem Stahl ausweichen und in der Weltrangliste aufsteigen, jeden Tag mit neuem Tageslauf.",
+        "platforms": "iOS, Android und Desktop"
+      },
       "fitcheck": {
         "tagline": "Der Kleiderschrank als Stickeralbum",
         "description": "Teile fotografieren – Fitcheck stellt sie frei und sortiert sie nach Art, Farbe und Stil. Gefällt dir ein Look aus Screenshot oder Pinterest, baut die App ihn aus deinem eigenen Schrank nach.",
-        "platforms": "iOS, Android und Desktop"
-      },
-      "neontd": {
-        "tagline": "Tower Defense, das leuchtet",
-        "description": "Acht Welten, 48 Strecken und jede Woche eine neue Arena, in der alle nach denselben Regeln spielen. Wer oben stehen will, muss jeden Turm genau setzen.",
         "platforms": "iOS, Android und Desktop"
       },
       "sattelfest": {
@@ -56,7 +56,8 @@
     "show": "{name} zeigen",
     "previous": "Vorherige App",
     "next": "Nächste App",
-    "position": "{n} von {total}: {name}"
+    "position": "{n} von {total}: {name}",
+    "many": "{n} Sprachen"
   },
   "services": {
     "title": "Softwarelösungen",

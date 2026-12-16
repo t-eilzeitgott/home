@@ -4,8 +4,8 @@ const BAR = `<svg class="dev__bar" viewBox="0 0 393 54" aria-hidden="true"><text
 
 const SHOTS = {
   gruppetto: { back: 'gruppetto-stage', front: 'gruppetto-home', card: ['gruppetto-podium', 576, 369, 18] },
+  slicer: { back: 'slicer-home', front: 'slicer-rip', card: ['slicer-board', 528, 291, 16] },
   fitcheck: { back: 'fitcheck-item', front: 'fitcheck-wardrobe', card: ['fitcheck-look', 420, 530, 14], light: true },
-  neontd: { back: 'neontd-worlds', front: 'neontd-battle', card: ['neontd-victory', 528, 411, 12] },
   sattelfest: { back: 'sattelfest-dock', front: 'sattelfest-home', card: ['sattelfest-result', 528, 292, 16] }
 };
 
@@ -31,6 +31,7 @@ export function screenshot(origin, id) {
 }
 
 export function appLanguages(t, pr) {
+  if (pr.languages.length > 3) return t.projects.many.replace('{n}', pr.languages.length);
   return new Intl.ListFormat(t.lang === 'de' ? 'de' : 'en-GB', { type: 'conjunction' }).format(pr.languages.map((l) => t.projects.languages[l]));
 }
 

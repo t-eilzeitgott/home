@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderHome, renderImprint, renderNotFound } from './src/page.mjs';
+import { appLanguages } from './src/svg/apps.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -86,7 +87,7 @@ function llms(site, en, de) {
   const o = site.origin;
   const projects = site.projects.map((p) => {
     const s = en.projects.items[p.id];
-    const langs = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(p.languages.map((l) => en.projects.languages[l]));
+    const langs = appLanguages(en, p);
     return `- [${p.name}](${p.url}): ${s.tagline}. ${s.description} Runs on ${s.platforms}, in ${langs}.`;
   }).join('\n');
   const services = en.services.items.map((s) => `- ${s.title}: ${s.text}`).join('\n');

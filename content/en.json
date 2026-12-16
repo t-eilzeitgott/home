@@ -32,14 +32,14 @@
         "description": "The key news, every stage with profile and classifications, a prediction league with friends and mini games in between – all in one app.",
         "platforms": "iOS, Android and desktop"
       },
+      "slicer": {
+        "tagline": "Rip the bands, dig deeper",
+        "description": "One tap at the right moment and the ball tears through the bands – every third perfect hit doubles the cut. Hold the combo, dodge the steel and climb the world leaderboard, with a new daily run every day.",
+        "platforms": "iOS, Android and desktop"
+      },
       "fitcheck": {
         "tagline": "Your wardrobe as a sticker album",
         "description": "Snap your clothes – Fitcheck cuts them out and sorts them by type, colour and style. See a look you like in a screenshot or on Pinterest, and the app rebuilds it from your own wardrobe.",
-        "platforms": "iOS, Android and desktop"
-      },
-      "neontd": {
-        "tagline": "Tower defense that glows",
-        "description": "Eight worlds, 48 tracks and a new arena every week where everyone plays by the same rules. If you want the top spot, every tower has to count.",
         "platforms": "iOS, Android and desktop"
       },
       "sattelfest": {
@@ -56,7 +56,8 @@
     "show": "Show {name}",
     "previous": "Previous app",
     "next": "Next app",
-    "position": "{n} of {total}: {name}"
+    "position": "{n} of {total}: {name}",
+    "many": "{n} languages"
   },
   "services": {
     "title": "Software solutions",

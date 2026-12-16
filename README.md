@@ -50,11 +50,11 @@ Repository settings → Pages: source "GitHub Actions", custom domain `talfahrt.
 | AAAA  | `@`        | `2606:50c0:8003::153`            |
 | CNAME | `www`      | `t-eilzeitgott.github.io`        |
 | CNAME | `rosenherz`| `t-eilzeitgott.github.io`        |
-| CNAME | `td`       | `t-eilzeitgott.github.io`        |
+| CNAME | `slicer`   | `t-eilzeitgott.github.io`        |
 | CNAME | `sattelfest` | `t-eilzeitgott.github.io`      |
 | CNAME | `fitcheck` | `t-eilzeitgott.github.io`       |
 
-`gruppetto` already points the same way. Each app repository gets its own custom domain in its Pages settings: `rosenherz.talfahrt.dev` for `lea-1`, `td.talfahrt.dev` for `td-0`, `sattelfest.talfahrt.dev` for `sattelfest`, `fitcheck.talfahrt.dev` for `fitcheck`. GitHub adds the `CNAME` file to branch-based deployments itself.
+`gruppetto` already points the same way. Each app repository gets its own custom domain in its Pages settings: `rosenherz.talfahrt.dev` for `lea-1`, `slicer.talfahrt.dev` for `slicer`, `sattelfest.talfahrt.dev` for `sattelfest`, `fitcheck.talfahrt.dev` for `fitcheck`. GitHub adds the `CNAME` file to branch-based deployments itself.
 
 ## Search and AI discovery
 
