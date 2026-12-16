@@ -32,11 +32,6 @@
         "description": "The key news, every stage with profile and classifications, a prediction league with friends and mini games in between – all in one app.",
         "platforms": "iOS, Android and desktop"
       },
-      "slicer": {
-        "tagline": "Rip the bands, dig deeper",
-        "description": "One tap at the right moment and the ball tears through the bands – every third perfect hit doubles the cut. Hold the combo, dodge the steel and climb the world leaderboard, with a new daily run every day.",
-        "platforms": "iOS, Android and desktop"
-      },
       "fitcheck": {
         "tagline": "Your wardrobe as a sticker album",
         "description": "Snap your clothes – Fitcheck cuts them out and sorts them by type, colour and style. See a look you like in a screenshot or on Pinterest, and the app rebuilds it from your own wardrobe.",
@@ -45,6 +40,11 @@
       "sattelfest": {
         "tagline": "Docking down to the centimetre",
         "description": "One articulated lorry, one tight loading bay, and every centimetre counts. Sattelfest is a truck parking simulator seen from above: reverse up to the dock, line it up cleanly, no scratches, against the clock.",
+        "platforms": "iOS, Android and desktop"
+      },
+      "slicer": {
+        "tagline": "The viral mini game against the world",
+        "description": "Born from a band video that went viral: one tap at the right moment and the ball rips through the bands. Play against people from all over the world – on the live world leaderboard, in the daily run with the same track for everyone and in head-to-head duels.",
         "platforms": "iOS, Android and desktop"
       }
     },

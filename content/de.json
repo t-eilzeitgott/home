@@ -32,11 +32,6 @@
         "description": "Die wichtigsten News, jede Etappe mit Profil und Wertungen, eine Tipprunde mit Freunden und Minispiele für zwischendurch – alles in einer App.",
         "platforms": "iOS, Android und Desktop"
       },
-      "slicer": {
-        "tagline": "Bänder reißen, tiefer graben",
-        "description": "Ein Tipp im richtigen Moment, und die Kugel reißt durch die Bänder – jeder dritte perfekte Treffer verdoppelt den Schnitt. Combo halten, dem Stahl ausweichen und in der Weltrangliste aufsteigen, jeden Tag mit neuem Tageslauf.",
-        "platforms": "iOS, Android und Desktop"
-      },
       "fitcheck": {
         "tagline": "Der Kleiderschrank als Stickeralbum",
         "description": "Teile fotografieren – Fitcheck stellt sie frei und sortiert sie nach Art, Farbe und Stil. Gefällt dir ein Look aus Screenshot oder Pinterest, baut die App ihn aus deinem eigenen Schrank nach.",
@@ -45,6 +40,11 @@
       "sattelfest": {
         "tagline": "Rangieren auf den Zentimeter",
         "description": "Ein Sattelzug, eine enge Rampe und jeder Zentimeter zählt. Sattelfest ist ein LKW-Einparksimulator aus der Vogelperspektive: rückwärts andocken, sauber in die Bucht, ohne Kratzer und gegen die Uhr.",
+        "platforms": "iOS, Android und Desktop"
+      },
+      "slicer": {
+        "tagline": "Das virale Minispiel gegen die Welt",
+        "description": "Entstanden aus einem viralen Bänder-Video: ein Tipp im richtigen Moment, und die Kugel reißt durch die Bänder. Gespielt wird gegen Menschen aus der ganzen Welt – in der Weltrangliste, im Tageslauf mit derselben Strecke für alle und im direkten Duell.",
         "platforms": "iOS, Android und Desktop"
       }
     },

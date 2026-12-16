@@ -104,6 +104,35 @@
       "since": "2026"
     },
     {
+      "id": "fitcheck",
+      "name": "Fitcheck",
+      "host": "fitcheck.talfahrt.dev",
+      "url": "https://fitcheck.talfahrt.dev/",
+      "icon": "projects/fitcheck.webp",
+      "category": "LifestyleApplication",
+      "os": "iOS, Web",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "since": "2026"
+    },
+    {
+      "id": "sattelfest",
+      "name": "Sattelfest",
+      "host": "sattelfest.talfahrt.dev",
+      "url": "https://sattelfest.talfahrt.dev/",
+      "icon": "projects/sattelfest.webp",
+      "category": "GameApplication",
+      "os": "iOS, Web",
+      "languages": [
+        "de",
+        "en",
+        "nl"
+      ],
+      "since": "2026"
+    },
+    {
       "id": "slicer",
       "name": "slicer",
       "host": "slicer.talfahrt.dev",
@@ -130,35 +159,6 @@
         "ja",
         "ko",
         "zh-Hans"
-      ],
-      "since": "2026"
-    },
-    {
-      "id": "fitcheck",
-      "name": "Fitcheck",
-      "host": "fitcheck.talfahrt.dev",
-      "url": "https://fitcheck.talfahrt.dev/",
-      "icon": "projects/fitcheck.webp",
-      "category": "LifestyleApplication",
-      "os": "iOS, Web",
-      "languages": [
-        "de",
-        "en"
-      ],
-      "since": "2026"
-    },
-    {
-      "id": "sattelfest",
-      "name": "Sattelfest",
-      "host": "sattelfest.talfahrt.dev",
-      "url": "https://sattelfest.talfahrt.dev/",
-      "icon": "projects/sattelfest.webp",
-      "category": "GameApplication",
-      "os": "iOS, Web",
-      "languages": [
-        "de",
-        "en",
-        "nl"
       ],
       "since": "2026"
     }
