@@ -9,7 +9,7 @@ const SHOTS = {
   sattelfest: { back: 'sattelfest-dock', front: 'sattelfest-home', card: ['sattelfest-result', 528, 292, 16] }
 };
 
-const img = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" draggable="false">`;
+const img = (src, w, h) => `<img data-src="${src}" width="${w}" height="${h}" alt="" decoding="async" draggable="false">`;
 
 function device(root, kind, name, light) {
   const width = kind === 'front' ? 576 : 492;

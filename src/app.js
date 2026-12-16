@@ -2,6 +2,13 @@
   const d = document.documentElement;
   const root = d.dataset.root || './';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let watchShots = () => {};
+  const elapsed = () => {
+    try {
+      const a = document.getElementById('intro').getAnimations({ subtree: true }).find((x) => x.startTime != null);
+      return a ? Math.max(0, document.timeline.currentTime - a.startTime) : 0;
+    } catch (e) { return 0; }
+  };
   const mac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '') || /Macintosh/.test(navigator.userAgent);
 
   const store = {
@@ -248,16 +255,33 @@
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(rail);
     else window.addEventListener('resize', measure);
     measure();
+    const shots = Array.from(apps.querySelectorAll('img[data-src]'));
+    const show = (list) => list.forEach((i) => {
+      if (!i.dataset.src) return;
+      i.src = i.dataset.src;
+      i.removeAttribute('data-src');
+      if (i.decode) i.decode().catch(() => {});
+    });
+    const first = shots.filter((i) => i.closest('.app') === slides[0]);
+    const rest = shots.filter((i) => !first.includes(i));
+    let shotsStarted = false;
+    watchShots = () => {
+      if (shotsStarted) return;
+      shotsStarted = true;
+      const go = () => {
+        if (!('IntersectionObserver' in window)) return show(shots);
+        const near = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return;
+          near.disconnect();
+          show(first);
+          Promise.all(first.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))).then(() => show(rest));
+        }, { rootMargin: '400px 0px' });
+        near.observe(apps);
+      };
+      if (document.readyState === 'complete') go();
+      else window.addEventListener('load', go, { once: true });
+    };
     if ('IntersectionObserver' in window) {
-      const near = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        near.disconnect();
-        apps.querySelectorAll('img').forEach((i) => {
-          i.loading = 'eager';
-          if (i.decode) i.decode().catch(() => {});
-        });
-      }, { rootMargin: '600px 0px' });
-      near.observe(apps);
       new IntersectionObserver(([e]) => {
         apps.classList.toggle('is-off', !e.isIntersecting);
       }).observe(apps);
@@ -289,6 +313,7 @@
     d.classList.add('landed');
     if (intro) intro.classList.add('intro--done');
     startField();
+    watchShots();
   }
 
   if (intro && introMark && !d.classList.contains('no-intro')) {
@@ -306,7 +331,7 @@
       const land = () => { if (!done) { done = true; finish(); } };
       introMark.addEventListener('transitionend', (e) => { if (e.propertyName === 'transform') land(); });
       setTimeout(land, 900);
-    }, 1620);
+    }, Math.max(0, 1620 - elapsed()));
   } else {
     d.classList.add('no-intro');
     finish();
