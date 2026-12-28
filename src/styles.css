@@ -361,10 +361,12 @@ html.no-intro .hero__body { animation: none; }
   max-width: 62ch;
 }
 
+.app--b7 { --wa: rgba(255, 74, 28, .24); --wb: rgba(60, 96, 255, .14); --btn: #ff4a1c; --btn-tx: #190400; }
 .app--gruppetto { --wa: rgba(255, 95, 162, .24); --wb: rgba(255, 150, 196, .1); --btn: #ff5fa2; --btn-tx: #1c0010; }
 .app--fitcheck { --wa: rgba(236, 214, 170, .2); --wb: rgba(244, 208, 63, .1); --btn: #f4f1eb; --btn-tx: #16140f; }
 .app--slicer { --wa: rgba(215, 242, 75, .2); --wb: rgba(120, 220, 160, .1); --btn: #d7f24b; --btn-tx: #141a00; }
 .app--sattelfest { --wa: rgba(255, 182, 45, .2); --wb: rgba(255, 128, 40, .1); --btn: #ffb62d; --btn-tx: #1a1100; }
+[data-theme="light"] .app--b7 { --wa: rgba(255, 74, 28, .17); --wb: rgba(60, 96, 255, .08); --btn: #d8330a; --btn-tx: #fff; }
 [data-theme="light"] .app--gruppetto { --wa: rgba(255, 95, 162, .17); --wb: rgba(255, 95, 162, .07); --btn: #d61f72; --btn-tx: #fff; }
 [data-theme="light"] .app--fitcheck { --wa: rgba(190, 160, 110, .2); --wb: rgba(220, 180, 40, .08); --btn: #16140f; --btn-tx: #f4f1eb; }
 [data-theme="light"] .app--slicer { --wa: rgba(150, 180, 20, .18); --wb: rgba(60, 170, 110, .07); --btn: #141a00; --btn-tx: #d7f24b; }

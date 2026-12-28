@@ -90,6 +90,22 @@
   ],
   "projects": [
     {
+      "id": "b7",
+      "name": "B7 Wuppertal",
+      "host": "b7.talfahrt.dev",
+      "url": "https://b7.talfahrt.dev/",
+      "icon": "projects/b7.webp",
+      "category": "GameApplication",
+      "os": "iOS, Android, Web",
+      "languages": [
+        "de",
+        "en",
+        "tr",
+        "ar"
+      ],
+      "since": "2026"
+    },
+    {
       "id": "gruppetto",
       "name": "gruppetto",
       "host": "gruppetto.talfahrt.dev",
