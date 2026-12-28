@@ -182,6 +182,7 @@ function intro() {
 
 function hero(ctx) {
   const { site, t } = ctx;
+  const featured = site.projects.find((p) => p.id === site.featured);
   return `<section class="hero" id="hero">
 <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
 <div class="wrap hero__inner">
@@ -189,6 +190,7 @@ function hero(ctx) {
 <div class="hero__body">
 <h1 class="hero__claim"><span class="vh">${esc(site.brand)}: </span>${esc(t.hero.claim)}</h1>
 <div class="hero__cta">
+<a class="btn btn--app app--${featured.id}" href="${appHref(t, featured)}" hreflang="${t.lang}">${esc(t.hero.featured)}</a>
 <a class="btn btn--primary" href="#projects">${esc(t.hero.primary)}</a>
 <a class="btn" href="#contact">${esc(t.hero.secondary)}</a>
 </div>

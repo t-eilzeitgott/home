@@ -339,6 +339,7 @@ html.no-intro .hero__body { animation: none; }
 }
 .btn:hover { filter: brightness(1.12); }
 .btn:active { transform: scale(.97); }
+.btn--app { background: var(--btn); color: var(--btn-tx); }
 .btn--primary { background: var(--accent-fill); color: var(--on-accent); }
 [data-theme="light"] .btn:hover { filter: brightness(.96); }
 [data-theme="light"] .btn--primary:hover { filter: brightness(.95); }
