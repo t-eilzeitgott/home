@@ -27,6 +27,11 @@
     "open": "{name} öffnen",
     "cta": "Öffnen",
     "items": {
+      "b7": {
+        "tagline": "Wuppertal zum Selberfahren",
+        "description": "Kauf dir deinen ersten Kleinwagen und fahr auf der B7 quer durch Wuppertal. Häuser, Ampeln und Schwebebahn stehen da, wo sie hingehören. Bei Regen, bei Nacht und im letzten Abendlicht, allein oder online mit anderen. Direkt im Browser, als Public Alpha.",
+        "platforms": "iOS, Android und Desktop"
+      },
       "gruppetto": {
         "tagline": "Die App für Grand‑Tour‑Fans",
         "description": "Die wichtigsten News, jede Etappe mit Profil und Wertungen, eine Tipprunde mit Freunden und Minispiele für zwischendurch – alles in einer App.",

@@ -27,6 +27,11 @@
     "open": "Open {name}",
     "cta": "Open",
     "items": {
+      "b7": {
+        "tagline": "Take a drive through Wuppertal",
+        "description": "Buy your first small car and drive the B7 right across Wuppertal, Germany, with houses, traffic lights and the famous suspension railway exactly where they belong. In the rain, at night or in the last evening light, on your own or online with others. Straight in the browser, now in public alpha.",
+        "platforms": "iOS, Android and desktop"
+      },
       "gruppetto": {
         "tagline": "The app for Grand Tour fans",
         "description": "The key news, every stage with profile and classifications, a prediction league with friends and mini games in between – all in one app.",
