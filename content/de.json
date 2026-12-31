@@ -156,6 +156,7 @@
       "other": "Was möchtest du loswerden?"
     },
     "app": "App",
+    "appPick": "Bitte wählen",
     "appNone": "Allgemein",
     "who": "Name oder Firma",
     "link": "Website oder Kanal",
@@ -168,6 +169,9 @@
     "privacy": "Datenschutz",
     "errors": {
       "message": "Bitte schreib mindestens 20 Zeichen.",
+      "brief": "Bitte beschreib dein Vorhaben etwas genauer, mindestens 60 Zeichen.",
+      "words": "Bitte schreib ein, zwei verständliche Sätze auf Deutsch oder Englisch.",
+      "app": "Bitte wähl aus, worum es geht.",
       "email": "Bitte gib eine gültige E-Mail-Adresse an.",
       "who": "Bitte gib deinen Namen oder deine Firma an.",
       "limit": "Das waren gerade viele Nachrichten. Bitte versuch es später noch einmal.",

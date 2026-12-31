@@ -278,8 +278,8 @@ function contact(ctx) {
     : '';
   const c = t.contact;
   const errors = { ...c.errors, fail: c.errors.fail.replace('{email}', site.email) };
-  const topics = Object.entries(c.topics).map(([id, label], n) => `<label class="form__topic"><input type="radio" name="topic" value="${id}"${n ? '' : ' checked'}><span>${esc(label)}</span></label>`).join('\n');
-  const apps = [...site.projects.map((p) => p.name), site.origin.replace('https://', '')].map((n) => `<option>${esc(n)}</option>`).join('');
+  const topics = Object.entries(c.topics).map(([id, label]) => `<label class="form__topic"><input type="radio" name="topic" value="${id}"><span>${esc(label)}</span></label>`).join('\n');
+  const apps = site.projects.map((p) => p.name).map((n) => `<option>${esc(n)}</option>`).join('');
   return `<section class="section contact" id="contact" aria-labelledby="contact-title">
 <div class="wrap">
 <h2 class="contact__title" id="contact-title">${esc(t.contact.title)}</h2>
@@ -289,8 +289,9 @@ function contact(ctx) {
 <legend class="vh">${esc(c.topic)}</legend>
 ${topics}
 </fieldset>
+<div class="form__rest" id="contactRest" hidden>
 <label class="form__field" data-for="feedback"><span class="form__label">${esc(c.app)}</span>
-<select name="app"><option value="">${esc(c.appNone)}</option>${apps}</select></label>
+<select name="app" aria-describedby="err-app"><option value="">${esc(c.appPick)}</option>${apps}<option>${esc(c.appNone)}</option></select><span class="form__error" id="err-app" hidden></span></label>
 <div class="form__pair" data-for="coop project" hidden>
 <label class="form__field"><span class="form__label">${esc(c.who)}</span>
 <input name="who" type="text" maxlength="120" autocomplete="organization" aria-describedby="err-who"><span class="form__error" id="err-who" hidden></span></label>
@@ -307,6 +308,7 @@ ${topics}
 <a class="form__privacy" href="${ctx.root}impressum/#datenschutz">${esc(c.privacy)}</a>
 </div>
 <p class="form__error form__status" role="alert" hidden></p>
+</div>
 </form>
 <div class="form__done" id="contactDone" tabindex="-1" hidden>
 <h3>${esc(c.doneTitle)}</h3>
