@@ -1,5 +1,6 @@
-// Contact form of talfahrt.dev: checks the entry, limits senders and mails it through Resend.
-// Messages are not stored. home.contact_hits only holds a keyed hash of the sender's IP for 24 hours.
+// Contact form of talfahrt.dev: checks the entry and limits senders. Collaboration and project requests are
+// mailed at once through Resend. Feedback and other messages wait in home.contact_queue for one mail a day (pg_cron at
+// 18:00 in Berlin, with the key from home.contact_settings) and are deleted once it is sent. home.contact_hits only holds a keyed hash of the sender's IP for 24 hours.
 // Deploy without JWT verification: the form is public.
 import postgres from 'npm:postgres@3.4.5';
 
@@ -9,13 +10,14 @@ const ORIGIN = 'https://talfahrt.dev';
 const TO = 'hallo@talfahrt.dev';
 const PER_HOUR = 3;
 const PER_DAY = 8;
+const QUEUE_PER_DAY = 300;
 const ALL_PER_DAY = 50; // the Resend quota is shared with the slicer login codes
 
-const TOPICS: Record<string, { label: string; email: boolean; who: boolean; min: number }> = {
-  feedback: { label: 'Feedback', email: false, who: false, min: 20 },
-  coop: { label: 'Kooperation', email: true, who: true, min: 60 },
-  project: { label: 'Projekt', email: true, who: true, min: 60 },
-  other: { label: 'Sonstiges', email: true, who: false, min: 20 },
+const TOPICS: Record<string, { label: string; email: boolean; who: boolean; min: number; direct: boolean }> = {
+  feedback: { label: 'Feedback', email: false, who: false, min: 20, direct: false },
+  coop: { label: 'Kooperation', email: true, who: true, min: 60, direct: true },
+  project: { label: 'Projekt', email: true, who: true, min: 60, direct: true },
+  other: { label: 'Sonstiges', email: true, who: false, min: 20, direct: false },
 };
 
 // The site is German and English: a message needs four words and two different common ones of either language.
@@ -56,9 +58,52 @@ async function senderHash(req: Request) {
   return Array.from(sig.slice(0, 16), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+const send = (mail: Record<string, unknown>, extra: Record<string, string> = {}) => fetch('https://api.resend.com/emails', {
+  method: 'POST',
+  headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...extra },
+  body: JSON.stringify({ from: 'talfahrt Kontakt <kontakt@talfahrt.dev>', to: [TO], ...mail }),
+});
+
+async function digest(key: string, force: boolean) {
+  const [s] = await sql`select digest_key = ${key} as ok,
+    last_digest is distinct from (now() at time zone 'Europe/Berlin')::date and extract(hour from now() at time zone 'Europe/Berlin') >= 18 as due
+    from home.contact_settings where id = 1`;
+  if (!s?.ok) return json({ ok: false, why: 'key' }, 401);
+  if (!force && !s.due) return json({ ok: true, sent: 0 });
+  const rows = await sql`select id, topic, app, email, message, to_char(at at time zone 'Europe/Berlin', 'DD.MM. HH24:MI') as time from home.contact_queue order by topic, at limit 300`;
+  if (!rows.length) return json({ ok: true, sent: 0 });
+  const groups = ['feedback', 'other'].map((t) => ({ label: TOPICS[t].label, rows: rows.filter((r) => r.topic === t) })).filter((g) => g.rows.length);
+  const subject = `[Sammelmail] ${groups.map((g) => `${g.rows.length}× ${g.label}`).join(', ')}`;
+  const meta = (r: Record<string, string>) => [r.app, r.time].filter(Boolean).join(' · ');
+  const text = groups.map((g) => `${g.label}\n\n${g.rows.map((r) => `${r.message}\n(${[meta(r as never), r.email].filter(Boolean).join(' · ')})`).join('\n\n')}`).join('\n\n\n');
+  const html = `<!doctype html><html><body style="margin:0;padding:24px;font:16px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif">${groups.map((g) => `
+<h2 style="margin:0 0 12px;font-size:20px">${g.label}</h2>${g.rows.map((r) => `
+<div style="margin:0 0 20px;padding:4px 16px;border-left:3px solid #9cb82a"><div style="white-space:pre-wrap">${esc(r.message)}</div>
+<div style="margin-top:4px;font-size:14px;color:#777">${esc(meta(r as never))}${r.email ? ` · <a href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent(`talfahrt: ${g.label}`)}">${esc(r.email)}</a>` : ''}</div></div>`).join('')}`).join('')}</body></html>`;
+  const ids = rows.map((r) => String(r.id));
+  const res = await send({ subject, text, html }, { 'Idempotency-Key': `contact-digest-${ids[0]}-${ids[ids.length - 1]}-${ids.length}` });
+  if (!res.ok) {
+    console.log('contact digest: resend', res.status);
+    return json({ ok: false, why: 'mail' }, 502);
+  }
+  await sql`delete from home.contact_queue where id = any(${ids}::bigint[])`;
+  if (!force) await sql`update home.contact_settings set last_digest = (now() at time zone 'Europe/Berlin')::date where id = 1`;
+  return json({ ok: true, sent: ids.length });
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (req.method !== 'POST') return json({ ok: false, why: 'method' }, 405);
+  const digestKey = req.headers.get('x-digest-key');
+  if (digestKey) {
+    try {
+      const o = await req.json().catch(() => ({}));
+      return await digest(digestKey, o?.force === true);
+    } catch (e) {
+      console.log('contact digest', (e as { code?: string })?.code ?? 'error');
+      return json({ ok: false, why: 'error' }, 500);
+    }
+  }
   if (req.headers.get('origin') !== ORIGIN) return json({ ok: false, why: 'origin' }, 403);
 
   let b: Record<string, unknown>;
@@ -87,7 +132,7 @@ Deno.serve(async (req) => {
   if (b.topic === 'feedback' && !app) return json({ ok: false, why: 'app' }, 400);
   if ((topic.email || email) && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;".]{2,}$/.test(email)) return json({ ok: false, why: 'email' }, 400);
   if (topic.who && !who) return json({ ok: false, why: 'who' }, 400);
-  if (!KEY) {
+  if (topic.direct && !KEY) {
     console.log('contact: RESEND_API_KEY is not set');
     return json({ ok: false, why: 'mail' }, 502);
   }
@@ -95,26 +140,26 @@ Deno.serve(async (req) => {
   try {
     const sender = await senderHash(req);
     await sql`delete from home.contact_hits where at < now() - interval '24 hours'`;
-    const [n] = await sql`select count(*)::int as total,
+    const [n] = await sql`select count(*) filter (where direct = ${topic.direct})::int as total,
       count(*) filter (where sender = ${sender})::int as day,
       count(*) filter (where sender = ${sender} and at > now() - interval '1 hour')::int as hour
       from home.contact_hits`;
-    if (n.hour >= PER_HOUR || n.day >= PER_DAY || n.total >= ALL_PER_DAY) return json({ ok: false, why: 'limit' }, 429);
-    const [hit] = await sql`insert into home.contact_hits (sender) values (${sender}) returning id`;
+    if (n.hour >= PER_HOUR || n.day >= PER_DAY || n.total >= (topic.direct ? ALL_PER_DAY : QUEUE_PER_DAY)) return json({ ok: false, why: 'limit' }, 429);
+    const [hit] = await sql`insert into home.contact_hits (sender, direct) values (${sender}, ${topic.direct}) returning id`;
+    if (!topic.direct) {
+      await sql`insert into home.contact_queue (topic, app, email, lang, message) values (${String(b.topic)}, ${app}, ${email}, ${lang}, ${message})`;
+      return json({ ok: true });
+    }
 
-    const rows = [['Anliegen', topic.label], ['App', app], ['Von', who], ['E-Mail', email || 'keine angegeben'], ['Link', link], ['Sprache', lang]].filter(([, v]) => v);
+    const rows = [['Anliegen', topic.label], ['Von', who], ['E-Mail', email], ['Link', link], ['Sprache', lang]].filter(([, v]) => v);
     const flat = message.replace(/\s+/g, ' ');
-    const subject = `[${topic.label}] ${[app || who, flat.length > 60 ? `${flat.slice(0, 60)}…` : flat].filter(Boolean).join(': ')}`;
+    const subject = `[${topic.label}] ${[who, flat.length > 60 ? `${flat.slice(0, 60)}…` : flat].filter(Boolean).join(': ')}`;
     const text = `${message}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n`;
     const html = `<!doctype html><html><body style="margin:0;padding:24px;font:16px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif">
 <p style="margin:0 0 20px;padding:16px;border-left:3px solid #9cb82a;white-space:pre-wrap">${esc(message)}</p>
 <table cellpadding="0" cellspacing="0">${rows.map(([k, v]) => `<tr><td style="padding:2px 16px 2px 0;color:#777">${k}: </td><td style="padding:2px 0">${esc(v)}</td></tr>`).join('')}</table></body></html>`;
 
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'talfahrt Kontakt <kontakt@talfahrt.dev>', to: [TO], ...(email ? { reply_to: email } : {}), subject, text, html }),
-    });
+    const res = await send({ reply_to: email, subject, text, html });
     if (!res.ok) {
       console.log('contact: resend', res.status);
       await sql`delete from home.contact_hits where id = ${hit.id}`;

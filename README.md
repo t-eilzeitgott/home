@@ -58,7 +58,7 @@ Repository settings → Pages: source "GitHub Actions", custom domain `talfahrt.
 
 ## Contact form
 
-The form posts to the Supabase edge function `contact` (`supabase/functions/contact/`, project Rosenherz, JWT verification off), which validates the entry, limits senders and mails it to `hallo@talfahrt.dev` through Resend. The subject starts with the topic (`[Feedback]`, `[Kooperation]`, `[Projekt]`, `[Sonstiges]`), so mail rules can sort by it. It needs the secret `RESEND_API_KEY` and the table from `supabase/migrations/1.10.0-contact.sql`. Messages are not stored.
+The form posts to the Supabase edge function `contact` (`supabase/functions/contact/`, project Rosenherz, JWT verification off), which validates the entry and limits senders. `[Kooperation]` and `[Projekt]` are mailed to `hallo@talfahrt.dev` at once through Resend. Feedback and other messages wait in `home.contact_queue` and arrive as one `[Sammelmail]` a day at 18:00 (Berlin), then they are deleted; without messages there is no mail. It needs the secret `RESEND_API_KEY` and the migrations in `supabase/migrations/`.
 
 ## Search and AI discovery
 
