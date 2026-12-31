@@ -67,6 +67,100 @@
     else location.href = root + target;
   }
 
+  const form = document.getElementById('contactForm');
+  if (form) {
+    const done = document.getElementById('contactDone');
+    const status = form.querySelector('.form__status');
+    const submit = form.querySelector('[type="submit"]');
+    const errors = JSON.parse(form.dataset.errors);
+    const hints = JSON.parse(form.dataset.hints);
+    const field = (name) => form.elements[name];
+    const topic = () => field('topic').value;
+    const label = submit.textContent;
+    let since = 0;
+    const touch = () => { if (!since) since = performance.now(); };
+
+    function say(name, text) {
+      const out = document.getElementById(`err-${name}`);
+      out.textContent = text || '';
+      out.hidden = !text;
+      if (text) field(name).setAttribute('aria-invalid', 'true');
+      else field(name).removeAttribute('aria-invalid');
+    }
+    function check(name) {
+      const v = field(name).value.trim();
+      if (name === 'message') return v.replace(/\s+/g, ' ').length >= 20;
+      if (name === 'who') return !/^(coop|project)$/.test(topic()) || !!v;
+      if (!v) return topic() === 'feedback';
+      return /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;".]{2,}$/.test(v);
+    }
+    const names = ['who', 'message', 'email'];
+    function adapt() {
+      const now = topic();
+      form.querySelectorAll('[data-for]').forEach((el) => { el.hidden = !el.dataset.for.split(' ').includes(now); });
+      field('message').placeholder = hints[now];
+      names.forEach((n) => say(n, ''));
+      status.hidden = true;
+    }
+    form.addEventListener('focusin', touch);
+    form.addEventListener('change', (e) => { touch(); if (e.target.name === 'topic') adapt(); });
+    form.addEventListener('input', (e) => {
+      touch();
+      if (e.target.getAttribute('aria-invalid') && check(e.target.name)) say(e.target.name, '');
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (submit.disabled) return;
+      status.hidden = true;
+      const bad = names.filter((n) => { const ok = check(n); say(n, ok ? '' : errors[n]); return !ok; });
+      if (bad.length) { field(bad[0]).focus(); return; }
+      const now = topic();
+      const business = now === 'coop' || now === 'project';
+      submit.disabled = true;
+      submit.textContent = form.dataset.sending;
+      await new Promise((r) => setTimeout(r, Math.max(0, 2600 - (performance.now() - since))));
+      const body = {
+        topic: now,
+        message: field('message').value,
+        email: field('email').value.trim(),
+        app: now === 'feedback' ? field('app').value : '',
+        who: business ? field('who').value : '',
+        link: business ? field('link').value : '',
+        website: field('website').value,
+        ms: Math.round(performance.now() - since),
+        lang: d.lang
+      };
+      let why = 'fail';
+      try {
+        const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const out = await r.json();
+        why = out.ok ? '' : out.why;
+      } catch (err) {}
+      submit.disabled = false;
+      submit.textContent = label;
+      if (!why) {
+        form.reset();
+        since = 0;
+        adapt();
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } else if (names.includes(why)) {
+        say(why, errors[why]);
+        field(why).focus();
+      } else {
+        status.textContent = errors[why] || errors.fail;
+        status.hidden = false;
+      }
+    });
+    done.querySelector('button').addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+      field('message').focus();
+    });
+    adapt();
+  }
+
   const pal = document.getElementById('palette');
   if (pal && typeof pal.showModal === 'function') {
     const input = pal.querySelector('.pal__input');

@@ -141,10 +141,42 @@
   },
   "contact": {
     "title": "Let's talk.",
-    "text": "For projects, enquiries and everything in between.",
-    "write": "Write an email",
-    "copy": "Copy address",
-    "copied": "Copied"
+    "text": "What is it about? Pick a topic and the form adapts.",
+    "topic": "Topic",
+    "topics": {
+      "feedback": "Feedback",
+      "coop": "Collaboration",
+      "project": "Project",
+      "other": "Other"
+    },
+    "hints": {
+      "feedback": "What do you like, what is broken, what is missing?",
+      "coop": "What do you have in mind, and how would we work together?",
+      "project": "What should be built, and by when?",
+      "other": "What is on your mind?"
+    },
+    "app": "App",
+    "appNone": "General",
+    "who": "Name or company",
+    "link": "Website or channel",
+    "message": "Message",
+    "email": "Email",
+    "optional": "optional",
+    "emailHint": "Only needed if you would like a reply.",
+    "send": "Send",
+    "sending": "Sending …",
+    "privacy": "Privacy (German)",
+    "errors": {
+      "message": "Please write at least 20 characters.",
+      "email": "Please enter a valid email address.",
+      "who": "Please enter your name or company.",
+      "limit": "That was a lot of messages just now. Please try again later.",
+      "fail": "That did not work. Please try again or write to {email}."
+    },
+    "doneTitle": "Message received.",
+    "doneText": "Thank you for writing.",
+    "again": "Send another message",
+    "noscript": "The form needs JavaScript. You can also reach us by email:"
   },
   "footer": {
     "imprint": "Imprint",
@@ -168,7 +200,7 @@
       "lang": "Auf Deutsch wechseln",
       "theme": "Light or dark",
       "copy": "Copy email address",
-      "mail": "Write an email",
+      "mail": "Write a message",
       "imprint": "Open imprint",
       "architectures": "Architectures"
     }

@@ -124,6 +124,7 @@ ${services}
 
 ## Contact
 
+- Contact form: ${o}/en/#contact
 - Email: ${site.email}
 ${links}
 

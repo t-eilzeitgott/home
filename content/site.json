@@ -11,6 +11,7 @@
     "country": "DE"
   },
   "email": "hallo@talfahrt.dev",
+  "contactEndpoint": "https://obwtpegujjuwcsvmadqg.supabase.co/functions/v1/contact",
   "links": [
     {
       "id": "instagram",

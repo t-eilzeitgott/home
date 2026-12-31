@@ -809,21 +809,65 @@ html.no-intro .hero__body { animation: none; }
   line-height: 1;
 }
 .contact__text { margin-top: 16px; font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); }
-.contact__mail {
-  display: inline-block;
-  margin-top: 28px;
-  font-family: var(--font-display);
-  font-size: clamp(19px, 2.6vw, 30px);
-  font-weight: 650;
-  letter-spacing: -.03em;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: .18em;
-  transition: text-decoration-color .2s ease, color .2s ease;
+.form { margin-top: 32px; max-width: 640px; display: grid; gap: 20px; }
+.form[hidden], .form [hidden], .form__done[hidden] { display: none; }
+.form__topics { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.form__topic { position: relative; cursor: pointer; }
+.form__topic input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.form__topic span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
-.contact__mail:hover { color: var(--accent); }
-.contact__row { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+.form__topic:hover span { color: var(--text); }
+.form__topic input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.form__topic input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.form__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; align-items: start; }
+.form__field { display: grid; gap: 8px; min-width: 0; }
+.form__label { font-family: var(--mono); font-size: 14px; font-weight: 600; }
+.form__label i { font-style: normal; font-weight: 500; color: var(--muted); }
+.form__field input, .form__field select, .form__field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+  transition: border-color .2s ease;
+}
+.form__field select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+  background-position: right 20px center, right 15px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.form__field textarea { display: block; min-height: 144px; resize: vertical; }
+.form__field ::placeholder { color: var(--muted); opacity: 1; }
+.form__field :is(input, select, textarea):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.form__field [aria-invalid="true"] { border-color: var(--warn); }
+.form__error { font-size: 15px; color: var(--warn); }
+.form__hint { font-size: 15px; color: var(--muted); }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form__end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.form__end .btn:disabled { opacity: .6; cursor: default; }
+.form__privacy { padding: 8px 0; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: .2em; }
+.form__privacy:hover { color: var(--text); }
+.form__done { margin-top: 32px; max-width: 640px; padding: 28px; border: 1px solid var(--accent); border-radius: var(--radius-lg); background: var(--accent-soft); outline: none; }
+.form__done h3 { font-family: var(--font-display); font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+.form__done p { margin: 6px 0 20px; color: var(--muted); }
 .contact__links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 500; }
 .contact__links a { color: var(--muted); transition: color .2s ease; }
 .contact__links a:hover { color: var(--text); }
