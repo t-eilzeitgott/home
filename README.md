@@ -56,6 +56,10 @@ Repository settings → Pages: source "GitHub Actions", custom domain `talfahrt.
 
 `gruppetto` already points the same way. Each app repository gets its own custom domain in its Pages settings: `rosenherz.talfahrt.dev` for `lea-1`, `slicer.talfahrt.dev` for `slicer`, `sattelfest.talfahrt.dev` for `sattelfest`, `fitcheck.talfahrt.dev` for `fitcheck`. GitHub adds the `CNAME` file to branch-based deployments itself.
 
+## Contact form
+
+The form posts to the Supabase edge function `contact` (`supabase/functions/contact/`, project Rosenherz, JWT verification off), which validates the entry, limits senders and mails it to `hallo@talfahrt.dev` through Resend. The subject starts with the topic (`[Feedback]`, `[Kooperation]`, `[Projekt]`, `[Sonstiges]`), so mail rules can sort by it. It needs the secret `RESEND_API_KEY` and the table from `supabase/migrations/1.10.0-contact.sql`. Messages are not stored.
+
 ## Search and AI discovery
 
 Each page carries canonical and hreflang links, Open Graph and Twitter cards, and JSON-LD for the site, the organisation and every app. `robots.txt` allows search and AI crawlers explicitly, `sitemap.xml` lists all pages, and `llms.txt` summarises the site in plain Markdown.

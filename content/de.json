@@ -141,10 +141,42 @@
   },
   "contact": {
     "title": "Lass uns reden.",
-    "text": "Für Projekte, Anfragen und alles dazwischen.",
-    "write": "E-Mail schreiben",
-    "copy": "Adresse kopieren",
-    "copied": "Kopiert"
+    "text": "Worum geht es? Wähl dein Anliegen, das Formular passt sich an.",
+    "topic": "Anliegen",
+    "topics": {
+      "feedback": "Feedback",
+      "coop": "Kooperation",
+      "project": "Projekt",
+      "other": "Sonstiges"
+    },
+    "hints": {
+      "feedback": "Was gefällt dir, was hakt, was fehlt?",
+      "coop": "Was hast du vor, und wie sähe die Zusammenarbeit aus?",
+      "project": "Was soll entstehen, und bis wann?",
+      "other": "Was möchtest du loswerden?"
+    },
+    "app": "App",
+    "appNone": "Allgemein",
+    "who": "Name oder Firma",
+    "link": "Website oder Kanal",
+    "message": "Nachricht",
+    "email": "E-Mail",
+    "optional": "optional",
+    "emailHint": "Nur nötig, wenn du eine Antwort möchtest.",
+    "send": "Absenden",
+    "sending": "Wird gesendet …",
+    "privacy": "Datenschutz",
+    "errors": {
+      "message": "Bitte schreib mindestens 20 Zeichen.",
+      "email": "Bitte gib eine gültige E-Mail-Adresse an.",
+      "who": "Bitte gib deinen Namen oder deine Firma an.",
+      "limit": "Das waren gerade viele Nachrichten. Bitte versuch es später noch einmal.",
+      "fail": "Das hat nicht geklappt. Bitte versuch es noch einmal oder schreib an {email}."
+    },
+    "doneTitle": "Ist angekommen.",
+    "doneText": "Danke für deine Nachricht.",
+    "again": "Noch eine Nachricht",
+    "noscript": "Das Formular braucht JavaScript. Du erreichst uns auch per E-Mail:"
   },
   "footer": {
     "imprint": "Impressum",
@@ -168,7 +200,7 @@
       "lang": "Switch to English",
       "theme": "Hell oder dunkel",
       "copy": "E-Mail-Adresse kopieren",
-      "mail": "E-Mail schreiben",
+      "mail": "Nachricht schreiben",
       "imprint": "Impressum öffnen",
       "architectures": "Architekturen"
     }
@@ -188,6 +220,7 @@
     "privacy": [
       "Diese Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten wie die IP-Adresse in Server-Logs, um die Seite auszuliefern und den Betrieb abzusichern. Einzelheiten stehen in der Datenschutzerklärung von GitHub.",
       "Die Seite setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und bindet keine Inhalte von Drittanbietern ein. Die Wahl von Sprache und Farbschema wird nur lokal im Browser gespeichert (localStorage) und nicht übertragen.",
+      "Angaben aus dem Kontaktformular (Anliegen, Nachricht und je nach Anliegen App, Name oder Firma, Link und E-Mail-Adresse) werden über Supabase (Serverstandort EU) verarbeitet und mit dem Versanddienst Resend als E-Mail zugestellt. Sie dienen ausschließlich der Bearbeitung des Anliegens; Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder f DSGVO. Zum Schutz vor Missbrauch wird ein verschlüsselter Prüfwert der IP-Adresse gespeichert, der nach 24 Stunden nicht mehr verwendet und beim nächsten Absenden des Formulars gelöscht wird.",
       "Wer per E-Mail Kontakt aufnimmt, dessen Angaben werden ausschließlich zur Bearbeitung der Anfrage verwendet und nicht weitergegeben.",
       "Betroffene haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung ihrer personenbezogenen Daten sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde."
     ],

@@ -276,15 +276,44 @@ function contact(ctx) {
   const linkRow = links.length
     ? `<div class="contact__links">${links.map((l) => `<a href="${esc(l.url)}" rel="me noopener">${esc(l.label)}</a>`).join('')}</div>`
     : '';
+  const c = t.contact;
+  const errors = { ...c.errors, fail: c.errors.fail.replace('{email}', site.email) };
+  const topics = Object.entries(c.topics).map(([id, label], n) => `<label class="form__topic"><input type="radio" name="topic" value="${id}"${n ? '' : ' checked'}><span>${esc(label)}</span></label>`).join('\n');
+  const apps = [...site.projects.map((p) => p.name), site.origin.replace('https://', '')].map((n) => `<option>${esc(n)}</option>`).join('');
   return `<section class="section contact" id="contact" aria-labelledby="contact-title">
 <div class="wrap">
 <h2 class="contact__title" id="contact-title">${esc(t.contact.title)}</h2>
-<p class="contact__text">${esc(t.contact.text)}</p>
-<a class="contact__mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a>
-<div class="contact__row">
-<a class="btn btn--primary" href="mailto:${esc(site.email)}">${esc(t.contact.write)}</a>
-<button class="btn" type="button" data-copy="${esc(site.email)}" data-copied="${esc(t.contact.copied)}">${esc(t.contact.copy)}</button>
+<p class="contact__text">${esc(c.text)}</p>
+<form class="form" id="contactForm" novalidate data-endpoint="${esc(site.contactEndpoint)}" data-errors="${esc(JSON.stringify(errors))}" data-hints="${esc(JSON.stringify(c.hints))}" data-sending="${esc(c.sending)}">
+<fieldset class="form__topics">
+<legend class="vh">${esc(c.topic)}</legend>
+${topics}
+</fieldset>
+<label class="form__field" data-for="feedback"><span class="form__label">${esc(c.app)}</span>
+<select name="app"><option value="">${esc(c.appNone)}</option>${apps}</select></label>
+<div class="form__pair" data-for="coop project" hidden>
+<label class="form__field"><span class="form__label">${esc(c.who)}</span>
+<input name="who" type="text" maxlength="120" autocomplete="organization" aria-describedby="err-who"><span class="form__error" id="err-who" hidden></span></label>
+<label class="form__field"><span class="form__label">${esc(c.link)} <i>${esc(c.optional)}</i></span>
+<input name="link" type="text" inputmode="url" maxlength="300" autocomplete="url" autocapitalize="off" spellcheck="false"></label>
 </div>
+<label class="form__field"><span class="form__label">${esc(c.message)}</span>
+<textarea name="message" rows="5" maxlength="4000" placeholder="${esc(c.hints.feedback)}" aria-describedby="err-message"></textarea><span class="form__error" id="err-message" hidden></span></label>
+<label class="form__field"><span class="form__label">${esc(c.email)} <i data-for="feedback">${esc(c.optional)}</i></span>
+<input name="email" type="email" maxlength="254" autocomplete="email" aria-describedby="err-email hint-email"><span class="form__error" id="err-email" hidden></span><span class="form__hint" id="hint-email" data-for="feedback">${esc(c.emailHint)}</span></label>
+<div class="form__trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="form__end">
+<button class="btn btn--primary" type="submit">${esc(c.send)}</button>
+<a class="form__privacy" href="${ctx.root}impressum/#datenschutz">${esc(c.privacy)}</a>
+</div>
+<p class="form__error form__status" role="alert" hidden></p>
+</form>
+<div class="form__done" id="contactDone" tabindex="-1" hidden>
+<h3>${esc(c.doneTitle)}</h3>
+<p>${esc(c.doneText)}</p>
+<button class="btn" type="button">${esc(c.again)}</button>
+</div>
+<noscript><style>#contactForm{display:none}</style><p class="contact__text">${esc(c.noscript)} <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></noscript>
 ${linkRow}
 </div>
 </section>`;
@@ -328,7 +357,7 @@ function palette(ctx) {
     item('lang', otherHref, p.items.lang, glyph('globe'), null, `${p.items.lang} ${t.otherLabel}`),
     item('theme', '', p.items.theme, glyph('theme')),
     item('copy', site.email, p.items.copy, glyph('copy')),
-    item('mail', `mailto:${site.email}`, p.items.mail, glyph('mail')),
+    item('goto', '#contact', p.items.mail, glyph('mail')),
     item('open', `${root}impressum/`, p.items.imprint, glyph('doc'))
   ].join('\n');
   const channels = socials(site).map((l) => item('ext', l.url, l.label, glyph(l.id), l.handle, `${l.label} ${l.handle || ''} social`)).join('\n');
