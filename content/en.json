@@ -156,6 +156,7 @@
       "other": "What is on your mind?"
     },
     "app": "App",
+    "appPick": "Please choose",
     "appNone": "General",
     "who": "Name or company",
     "link": "Website or channel",
@@ -168,6 +169,9 @@
     "privacy": "Privacy (German)",
     "errors": {
       "message": "Please write at least 20 characters.",
+      "brief": "Please describe your idea in a little more detail, at least 60 characters.",
+      "words": "Please write a sentence or two in English or German.",
+      "app": "Please choose what this is about.",
       "email": "Please enter a valid email address.",
       "who": "Please enter your name or company.",
       "limit": "That was a lot of messages just now. Please try again later.",

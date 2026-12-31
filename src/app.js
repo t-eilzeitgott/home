@@ -76,6 +76,9 @@
     const hints = JSON.parse(form.dataset.hints);
     const field = (name) => form.elements[name];
     const topic = () => field('topic').value;
+    const business = () => /^(coop|project)$/.test(topic());
+    const rest = document.getElementById('contactRest');
+    const reason = (name) => errors[name === 'message' && business() ? 'brief' : name];
     const label = submit.textContent;
     let since = 0;
     const touch = () => { if (!since) since = performance.now(); };
@@ -89,16 +92,18 @@
     }
     function check(name) {
       const v = field(name).value.trim();
-      if (name === 'message') return v.replace(/\s+/g, ' ').length >= 20;
-      if (name === 'who') return !/^(coop|project)$/.test(topic()) || !!v;
+      if (name === 'message') return v.replace(/\s+/g, ' ').length >= (business() ? 60 : 20);
+      if (name === 'app') return topic() !== 'feedback' || !!v;
+      if (name === 'who') return !business() || !!v;
       if (!v) return topic() === 'feedback';
       return /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;".]{2,}$/.test(v);
     }
-    const names = ['who', 'message', 'email'];
+    const names = ['app', 'who', 'message', 'email'];
     function adapt() {
       const now = topic();
+      rest.hidden = !now;
       form.querySelectorAll('[data-for]').forEach((el) => { el.hidden = !el.dataset.for.split(' ').includes(now); });
-      field('message').placeholder = hints[now];
+      field('message').placeholder = hints[now] || '';
       names.forEach((n) => say(n, ''));
       status.hidden = true;
     }
@@ -110,12 +115,11 @@
     });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (submit.disabled) return;
+      if (submit.disabled || !topic()) return;
       status.hidden = true;
-      const bad = names.filter((n) => { const ok = check(n); say(n, ok ? '' : errors[n]); return !ok; });
+      const bad = names.filter((n) => { const ok = check(n); say(n, ok ? '' : reason(n)); return !ok; });
       if (bad.length) { field(bad[0]).focus(); return; }
       const now = topic();
-      const business = now === 'coop' || now === 'project';
       submit.disabled = true;
       submit.textContent = form.dataset.sending;
       await new Promise((r) => setTimeout(r, Math.max(0, 2600 - (performance.now() - since))));
@@ -124,8 +128,8 @@
         message: field('message').value,
         email: field('email').value.trim(),
         app: now === 'feedback' ? field('app').value : '',
-        who: business ? field('who').value : '',
-        link: business ? field('link').value : '',
+        who: business() ? field('who').value : '',
+        link: business() ? field('link').value : '',
         website: field('website').value,
         ms: Math.round(performance.now() - since),
         lang: d.lang
@@ -145,8 +149,11 @@
         form.hidden = true;
         done.hidden = false;
         done.focus();
+      } else if (why === 'words') {
+        say('message', errors.words);
+        field('message').focus();
       } else if (names.includes(why)) {
-        say(why, errors[why]);
+        say(why, reason(why));
         field(why).focus();
       } else {
         status.textContent = errors[why] || errors.fail;
@@ -156,7 +163,7 @@
     done.querySelector('button').addEventListener('click', () => {
       done.hidden = true;
       form.hidden = false;
-      field('message').focus();
+      form.querySelector('[name="topic"]').focus();
     });
     adapt();
   }

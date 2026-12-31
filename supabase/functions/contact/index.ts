@@ -11,12 +11,30 @@ const PER_HOUR = 3;
 const PER_DAY = 8;
 const ALL_PER_DAY = 50; // the Resend quota is shared with the slicer login codes
 
-const TOPICS: Record<string, { label: string; email: boolean; who: boolean }> = {
-  feedback: { label: 'Feedback', email: false, who: false },
-  coop: { label: 'Kooperation', email: true, who: true },
-  project: { label: 'Projekt', email: true, who: true },
-  other: { label: 'Sonstiges', email: true, who: false },
+const TOPICS: Record<string, { label: string; email: boolean; who: boolean; min: number }> = {
+  feedback: { label: 'Feedback', email: false, who: false, min: 20 },
+  coop: { label: 'Kooperation', email: true, who: true, min: 60 },
+  project: { label: 'Projekt', email: true, who: true, min: 60 },
+  other: { label: 'Sonstiges', email: true, who: false, min: 20 },
 };
+
+// The site is German and English: a message needs four words and two different common ones of either language.
+// That turns away keyboard mashing, bare names and other languages. The sender sees why and can rephrase.
+const COMMON = new Set(`
+am im zum zur ins fehlt fehlen leider einfach alle alles etwas welche handy lädt ruckelt hängt stürzt startet melden frage idee wünsche
+ich du er sie es wir ihr mir mich dir dich uns euch mein meine dein deine euer eure der die das den dem des ein eine einen einem einer
+und oder aber ist sind war waren sein bin bist habe hab hast hat haben hatte wird werden wurde kann kannst können könnte könnt muss soll sollte will wollte möchte würde gibt geht
+nicht nd kein keine nur auch noch schon sehr so mal mehr viel zu mit ohne von vom für auf aus bei beim nach über unter wenn weil dass wie was wer wo warum wieso hier da dann jetzt immer manchmal meistens
+gut besser geil cool toll super schön schlecht schade bitte danke hallo moin spiel spiele seite grafik auto autos fehler funktioniert klappt lässt macht mach machen
+i you he she it we they my your our me us the this that these those an and or but is are was were be been have has had do does did don't doesn't can can't could would should will want wanted like love need
+not no only also very really more much too to with without from for of on in at by about when because if how what who where why here there then now always sometimes please thanks thank hello hi hey
+am i'm it's there's loading crashes crash phone screen question idea feature missing new one some any all just still again after before
+good better best great nice cool bad game games app site website graphics car cars bug works work working make add get help play playing
+`.trim().split(/\s+/));
+function readable(message: string) {
+  const words = message.toLowerCase().replace(/’/g, "'").split(/[^\p{L}']+/u).filter(Boolean);
+  return words.length >= 4 && new Set(words.filter((w) => COMMON.has(w))).size >= 2;
+}
 
 const headers = {
   'Access-Control-Allow-Origin': ORIGIN,
@@ -64,7 +82,9 @@ Deno.serve(async (req) => {
   const app = line(b.app, 40);
   const lang = b.lang === 'en' ? 'en' : 'de';
   if (!topic) return json({ ok: false, why: 'topic' }, 400);
-  if (message.replace(/\s+/g, ' ').length < 20) return json({ ok: false, why: 'message' }, 400);
+  if (message.replace(/\s+/g, ' ').length < topic.min) return json({ ok: false, why: 'message' }, 400);
+  if (!readable(message)) return json({ ok: false, why: 'words' }, 400);
+  if (b.topic === 'feedback' && !app) return json({ ok: false, why: 'app' }, 400);
   if ((topic.email || email) && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;".]{2,}$/.test(email)) return json({ ok: false, why: 'email' }, 400);
   if (topic.who && !who) return json({ ok: false, why: 'who' }, 400);
   if (!KEY) {
@@ -85,10 +105,10 @@ Deno.serve(async (req) => {
     const rows = [['Anliegen', topic.label], ['App', app], ['Von', who], ['E-Mail', email || 'keine angegeben'], ['Link', link], ['Sprache', lang]].filter(([, v]) => v);
     const flat = message.replace(/\s+/g, ' ');
     const subject = `[${topic.label}] ${[app || who, flat.length > 60 ? `${flat.slice(0, 60)}…` : flat].filter(Boolean).join(': ')}`;
-    const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${message}\n`;
+    const text = `${message}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n`;
     const html = `<!doctype html><html><body style="margin:0;padding:24px;font:16px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif">
-<table cellpadding="0" cellspacing="0">${rows.map(([k, v]) => `<tr><td style="padding:2px 16px 2px 0;color:#777">${k}</td><td style="padding:2px 0">${esc(v)}</td></tr>`).join('')}</table>
-<p style="margin:20px 0 0;padding:16px;border-left:3px solid #9cb82a;white-space:pre-wrap">${esc(message)}</p></body></html>`;
+<p style="margin:0 0 20px;padding:16px;border-left:3px solid #9cb82a;white-space:pre-wrap">${esc(message)}</p>
+<table cellpadding="0" cellspacing="0">${rows.map(([k, v]) => `<tr><td style="padding:2px 16px 2px 0;color:#777">${k}: </td><td style="padding:2px 0">${esc(v)}</td></tr>`).join('')}</table></body></html>`;
 
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',

@@ -809,7 +809,8 @@ html.no-intro .hero__body { animation: none; }
   line-height: 1;
 }
 .contact__text { margin-top: 16px; font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); }
-.form { margin-top: 32px; max-width: 640px; display: grid; gap: 20px; }
+.form { margin-top: 32px; max-width: 640px; }
+.form__rest { margin-top: 24px; display: grid; gap: 20px; }
 .form[hidden], .form [hidden], .form__done[hidden] { display: none; }
 .form__topics { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .form__topic { position: relative; cursor: pointer; }
